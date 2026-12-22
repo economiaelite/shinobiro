@@ -50,7 +50,7 @@ h2{font-size:30px;font-weight:800;margin-top:22px}
 .nums b{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;color:var(--accent);display:block}
 .nums span{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--dim)}
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(13,21,38,.96);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:10}
-nav button{background:none;border:0;color:var(--dim);font:inherit;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 14px;border-radius:16px}
+nav button{background:none;border:0;color:var(--dim);font:inherit;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 8px;border-radius:16px}
 nav button .ico{font-size:22px;line-height:1}
 nav button.ativa{color:var(--accent);background:var(--surface-2)}
 footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
@@ -63,6 +63,15 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
 .rank .lvl b{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;color:var(--accent);display:block;line-height:1}
 .rank .lvl span{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--dim)}
 .rank.vago{opacity:.45}
+.noticia{border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin-top:16px}
+.noticia small{color:var(--amber);font-weight:800;letter-spacing:.06em;font-size:11px}
+.noticia h3{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;margin-top:2px}
+.noticia p,.passo p{color:var(--dim);font-size:14px;line-height:1.55;margin-top:4px}
+.passo{display:flex;gap:14px;background:var(--surface);border-radius:20px;padding:16px;margin-top:10px}
+.passo .n{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;font-weight:800;color:var(--accent);flex:none;width:36px;text-align:center}
+.passo h3{font-size:17px}
+.tag{display:inline-block;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin:8px 6px 0 0}
+code{background:var(--surface-2);border-radius:6px;padding:1px 6px;font-size:13px;color:var(--text)}
 </style>
 </head>
 <body>
@@ -92,6 +101,38 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
     <div><b>14</b><span>CLÃS</span></div>
     <div><b>16</b><span>VILAS</span></div>
     <div><b>500</b><span>NÍVEL MÁXIMO</span></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">📰 Notícias</h2>
+    <div class="noticia">
+      <small>22 DE DEZEMBRO DE 2026</small>
+      <h3>Site no ar, com ranking dos shinobis</h3>
+      <p>O ShinobiRO ganhou casa na internet: clãs, vilas e Kages, status do servidor,
+      ranking Top 10 por nível, eventos e guia do iniciante — tudo aqui. Pra jogar,
+      pede tua conta no botão aqui em cima.</p>
+    </div>
+    <div class="noticia">
+      <small>22 DE DEZEMBRO DE 2026</small>
+      <h3>ANBU é profissão da vila — e o Pain lidera a Akatsuki</h3>
+      <p>Cada vila pode ter até <b>3 ANBU</b>, nomeados pelo Kage da própria vila, com a
+      Máscara ANBU de +20 em todos os atributos enquanto estiverem no cargo. Na Akatsuki
+      não tem Kage: quem lidera é o <b>Pain</b>.</p>
+    </div>
+    <div class="noticia">
+      <small>22 DE DEZEMBRO DE 2026</small>
+      <h3>Bandana só da vila, e intransferível</h3>
+      <p>Bandana não vem do clã nem da graduação: só ao entrar numa vila, em qualquer
+      graduação — e não troca, não vende e não passa pra outro jogador. O clã, por sua
+      vez, entrega seu item diferenciado: Uchiha ganha o Sharingan, Hyuuga o Byakugan,
+      e assim por diante.</p>
+    </div>
+    <div class="noticia">
+      <small>22 DE DEZEMBRO DE 2026</small>
+      <h3>Genin só escolhendo o clã no nível 50</h3>
+      <p>Ninguém vira Genin sozinho: você começa Estudante, treina até o nível 50, vai
+      à fila de clãs em Payon (@go 3), escolhe seu clã e aí sim vira Genin dele.</p>
+    </div>
   </div>
 
   <div class="card">
@@ -140,6 +181,98 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
   <div id="listaRanking"></div>
 </section>
 
+<section id="eventos">
+  <h2>⚔️ Eventos</h2>
+  <p class="sub">Inscrição com fila: você se inscreve, espera o grupo completar e é chamado
+  de onde estiver. Dentro da arena, só sai se morrer — e quem morre, em qualquer lugar,
+  volta pra praça (@go 0).</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">Devil Square</h2>
+    <p style="margin-top:10px;font-size:15px;line-height:1.55">
+      <b>10 ondas</b> de monstros, uma atrás da outra, começando no médio e subindo de força
+      até o boss final: <b>Madara</b>. Abre <b>de 2 em 2 horas</b>. Quem vence leva
+      <b>item raro + zeny</b> e tem o nome anunciado no servidor inteiro.
+    </p>
+    <span class="tag">Nível 400+</span><span class="tag">Grupo de 5</span>
+    <span class="tag">A cada 2 horas</span><span class="tag">Boss: Madara</span>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Arena Bijuu</h2>
+    <p style="margin-top:10px;font-size:15px;line-height:1.55">
+      Vários portais, cada um caindo numa <b>dupla diferente da Akatsuki</b> — água, fogo,
+      imortalidade, explosão, cada dupla com o poder do anime. Derrotou a dupla, abre o
+      portal pra <b>uma bijuu</b>, com força pelo número de caudas: a Kyuubi é a mais forte
+      de todas. Venceu, leva <b>item raro + zeny</b>, o servidor inteiro vê
+      “[nome] venceu a arena bijuu!” e você carrega o título
+      <b>[Matador de Monstros]</b> por 1 semana. Morreu, sai da arena e só pode voltar
+      depois de <b>1 semana</b>.
+    </p>
+    <span class="tag">Nível 500 (máximo)</span><span class="tag">Grupo de 2</span>
+    <span class="tag">Kage ou Akatsuki</span><span class="tag">Título por 1 semana</span>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">WoE — guerra de castelos</h2>
+    <p style="margin-top:10px;font-size:15px;line-height:1.55">
+      Em preparação: castelos com cristal pra quebrar e tomar, bandeiras na praça e
+      brindes pro líder. O horário é marcado quando juntar pessoal — sem data prometida
+      por enquanto.
+    </p>
+    <span class="tag">Em breve</span>
+  </div>
+</section>
+
+<section id="guia">
+  <h2>🌱 Guia do iniciante</h2>
+  <p class="sub">Do primeiro login até virar Genin do teu clã.</p>
+
+  <div class="passo"><div class="n">1</div><div>
+    <h3>Pede tua conta</h3>
+    <p>No botão “Pedir minha conta” da página inicial. A gente cria pra você e passa o
+    acesso — o servidor é privado, só entra quem tem conta.</p></div></div>
+
+  <div class="passo"><div class="n">2</div><div>
+    <h3>Você nasce Estudante na praça</h3>
+    <p>Todo mundo nasce e renasce na praça de Prontera (<code>@go 0</code>), como
+    <b>Estudante</b>, com kit básico: faca e camisa equipadas, maçãs, poções vermelhas
+    e 1.000 zeny. Morreu em qualquer lugar? Volta pra praça curado.</p></div></div>
+
+  <div class="passo"><div class="n">3</div><div>
+    <h3>Usa o <code>@iniciante</code> enquanto treina</h3>
+    <p>Até o nível 50, <b>1 vez a cada 12 horas</b>: poções, maçãs, <b>ramen</b> e
+    HP/SP cheios. Pra treinar, o mapa dos Poporings verdes é o caminho seguro do começo.
+    O drop dos monstros cai direto no inventário, sem precisar clicar no chão.</p></div></div>
+
+  <div class="passo"><div class="n">4</div><div>
+    <h3>Nível 50: escolhe teu clã e vira Genin</h3>
+    <p>Genin não é automático. No nível 50, vai à fila de clãs em Payon
+    (<code>@go 3</code>) — Naruto, Sasuke, Hinata, Sakura e os outros — escolhe um dos
+    14 clãs e aí vira <b>Genin daquele clã</b>, com a roupa, as habilidades e o item
+    diferenciado dele (Sharingan pro Uchiha, Byakugan pro Hyuuga…). Clã é a classe do
+    personagem: escolhe com calma, é pra valer.</p></div></div>
+
+  <div class="passo"><div class="n">5</div><div>
+    <h3>Entra numa vila e ganha tua bandana</h3>
+    <p>No NPC Vilas Ninja em Prontera. A <b>bandana é da vila</b>, em qualquer graduação,
+    e é <b>intransferível</b> — não troca nem vende. Trocou de vila, troca a bandana;
+    saiu, perde. Cada vila tem seu Kage, e é o Kage que nomeia os ANBU dela.</p></div></div>
+
+  <div class="passo"><div class="n">6</div><div>
+    <h3>Chunin no exame, Jounin por promoção</h3>
+    <p>Pra virar <b>Chunin</b>, exame com o Kakashi: ser Genin e entregar 1 pedra de cada
+    elemento (Suiton, Katon, Fuuton, Doton e Raiton). <b>Jounin</b> é promoção: só o
+    líder da guilda, o Kage ou o GM promovem um Chunin nível 99.</p></div></div>
+
+  <div class="passo"><div class="n">7</div><div>
+    <h3>Comandos que salvam</h3>
+    <p><code>@loja</code> abre a loja de consumíveis em qualquer lugar, pra todo mundo.
+    <code>@go 0</code> é a praça, <code>@go 3</code> é a fila de clãs.
+    <code>/sentar</code> senta. E o ranking aqui do site mostra quem tá no topo —
+    nível máximo é 500.</p></div></div>
+</section>
+
 <footer>ShinobiRO — projeto de fã, sem fins comerciais. Naruto pertence aos seus criadores.</footer>
 </div>
 
@@ -148,6 +281,8 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
   <button data-aba="clas"><span class="ico">🌀</span>Clãs</button>
   <button data-aba="vilas"><span class="ico">🏯</span>Vilas</button>
   <button data-aba="ranking"><span class="ico">🏆</span>Ranking</button>
+  <button data-aba="eventos"><span class="ico">⚔️</span>Eventos</button>
+  <button data-aba="guia"><span class="ico">🌱</span>Guia</button>
 </nav>
 
 <script>
