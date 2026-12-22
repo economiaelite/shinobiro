@@ -54,6 +54,15 @@ nav button{background:none;border:0;color:var(--dim);font:inherit;font-weight:70
 nav button .ico{font-size:22px;line-height:1}
 nav button.ativa{color:var(--accent);background:var(--surface-2)}
 footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
+.rank{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:20px;padding:14px 16px;margin-top:10px}
+.rank .pos{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;font-weight:800;width:44px;text-align:center;flex:none;color:var(--dim)}
+.rank .quem{flex:1;min-width:0}
+.rank .quem b{font-size:18px;display:block}
+.rank .quem span{color:var(--dim);font-size:13px}
+.rank .lvl{text-align:right;flex:none}
+.rank .lvl b{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;color:var(--accent);display:block;line-height:1}
+.rank .lvl span{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--dim)}
+.rank.vago{opacity:.45}
 </style>
 </head>
 <body>
@@ -125,6 +134,12 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
   <div class="grid" id="listaVilas"></div>
 </section>
 
+<section id="ranking">
+  <h2>🏆 Ranking — Top 10</h2>
+  <p class="sub">Os shinobis de maior nível do servidor. <span id="rankingSub"></span></p>
+  <div id="listaRanking"></div>
+</section>
+
 <footer>ShinobiRO — projeto de fã, sem fins comerciais. Naruto pertence aos seus criadores.</footer>
 </div>
 
@@ -132,6 +147,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
   <button data-aba="inicio" class="ativa"><span class="ico">🏠</span>Início</button>
   <button data-aba="clas"><span class="ico">🌀</span>Clãs</button>
   <button data-aba="vilas"><span class="ico">🏯</span>Vilas</button>
+  <button data-aba="ranking"><span class="ico">🏆</span>Ranking</button>
 </nav>
 
 <script>
@@ -179,6 +195,29 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("ativa",x===b));
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("ativa",s.id===b.dataset.aba));
   window.scrollTo({top:0});
+});
+
+fetch("ranking.json?ts="+Date.now()).then(r=>r.json()).then(rk=>{
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const medalhas=["🥇","🥈","🥉"];
+  const top=(rk.top10||[]).slice(0,10);
+  let html=top.map((p,i)=>
+  `<div class="rank"><div class="pos">${medalhas[i]||(i+1)+"º"}</div>
+  <div class="quem"><b>${esc(p.nome)}</b><span>${p.graduacao?esc(p.graduacao)+" · ":""}${esc(p.cla)}</span></div>
+  <div class="lvl"><b>${esc(p.nivel)}</b><span>NÍVEL</span></div></div>`).join("");
+  for(let i=top.length;i<10;i++){
+    html+=`<div class="rank vago"><div class="pos">${i+1}º</div>
+    <div class="quem"><b>Vago</b><span>esperando um shinobi</span></div>
+    <div class="lvl"><b>—</b><span>NÍVEL</span></div></div>`;
+  }
+  document.getElementById("listaRanking").innerHTML=html;
+  if(rk.atualizadoEm){
+    document.getElementById("rankingSub").textContent=
+      "Atualizado em "+new Date(rk.atualizadoEm).toLocaleString("pt-BR")+".";
+  }
+}).catch(()=>{
+  document.getElementById("listaRanking").innerHTML=
+    '<div class="rank vago"><div class="quem"><b>Ranking indisponível</b><span>volta já já</span></div></div>';
 });
 
 fetch("status.json?ts="+Date.now()).then(r=>r.json()).then(s=>{
