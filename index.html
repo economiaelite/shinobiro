@@ -89,12 +89,26 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
     <h2 style="margin-top:0">Como funciona</h2>
     <p style="margin-top:10px;font-size:15px;line-height:1.55">
       Você nasce na praça, escolhe um dos <b>14 clãs</b> — clã é a classe do personagem, cada um com seu poder,
-      sua roupa e seu item ao entrar. Sobe de <b>Genin</b> para <b>Chunin</b> no nível 50 e vira <b>Jounin</b>
-      promovido pelo líder da vila ou Kage. Cada vila tem seu <b>Kage</b>, e no topo esperam a
+      sua roupa e seu item diferenciado ao entrar — <b>bandana não vem do clã nem da graduação: só ao entrar numa vila</b>, em qualquer graduação, e é intransferível. Você começa <b>Estudante</b>; no nível 50 vai escolher o clã e aí vira <b>Genin</b> daquele clã, depois <b>Chunin</b> no exame e <b>Jounin</b>
+      promovido pelo líder da vila ou Kage. Cada vila tem seu <b>Kage</b> (na Akatsuki, o líder é o <b>Pain</b>), e no topo esperam a
       <b>Arena Bijuu</b> (duplas da Akatsuki e as bijuus por número de caudas) e o <b>Devil Square</b>.
     </p>
     <p style="margin-top:10px;font-size:15px;line-height:1.55">
       Pra jogar, pede tua conta no botão acima — a gente cria pra você e passa o acesso.
+    </p>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">ANBU — profissão da vila</h2>
+    <p style="margin-top:10px;font-size:15px;line-height:1.55">
+      ANBU é <b>profissão da vila</b>: cada vila tem no máximo <b>3 ANBU</b>. Para entrar precisa ser
+      Jounin, estar numa vila e ter os pontos de missão — a candidatura é nos Cargos Ninja em Payon (@go 3).
+      O ANBU recebe a <b>Máscara ANBU</b> do patch: <b>+20 em todos os atributos</b>, exclusiva de quem está
+      na profissão, mais o capuz. Saiu da vila ou do cargo, perde a profissão, a máscara e o capuz.
+      O <b>chapéu de Kage</b> também só dura enquanto durar o cargo: saiu do cargo ou da vila, perde o chapéu.
+      E a <b>bandana</b> é só da vila (Folha, Areia, Névoa, Nuvem, Pedra, Som e Chuva têm bandana própria),
+      entregue ao entrar na vila em qualquer graduação — e é <b>intransferível</b>: não troca, não vende
+      e não passa pra outro jogador. Quem nomeia os ANBU é o <b>Kage da própria vila</b> (GM e ADM também podem).
+      Na <b>Akatsuki</b> não tem Kage: o líder é o <b>Pain</b>.
     </p>
   </div>
 </section>
@@ -122,20 +136,20 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
 
 <script>
 const clas=[
-["Uzumaki","Naruto","Bunshin no Jutsu, Rasengan, Fuuton Rasenshuriken","Bandana Konoha"],
-["Uchiha","Sasuke","Katon Ryuuka/Housenka, Chidori, Amaterasu","Mangekyou"],
+["Uzumaki","Naruto","Bunshin no Jutsu, Rasengan, Fuuton Rasenshuriken","Marcas da Raposa"],
+["Uchiha","Sasuke","Katon Ryuuka/Housenka, Chidori, Amaterasu","Sharingan"],
 ["Hyuuga","Neji / Hinata","Esfera Espiritual, Juuken, Hakkeshou Kaiten, Byakugan","Byakugan"],
-["Haruno","Sakura","Cura e suporte","Máscara ANBU"],
-["Momochi","Zabuza","Cold Bolt e técnicas da Névoa","Bandana Névoa"],
-["Sabaku","Gaara","Suna Raishin, Sabaku Taisou, Parede de Segurança","Bandana Suna"],
-["Nara","Shikamaru","Kage Mane (armadilha de sombra)","Rádio Ninja"],
-["Kaguya","Kimimaro","Sonic Blow, Tessenka no Mai, Cruz Sagrada","Chapéu Mizukage"],
-["Akasuna","Sasori","Marionete, Encantar Veneno","Chapéu Kankuro"],
-["Kidoumaru","Kidomaru","Tiro Duplo, Chuva de Flechas","Bandana Som"],
+["Haruno","Sakura","Cura e suporte","Luva Sakura"],
+["Momochi","Zabuza","Cold Bolt e técnicas da Névoa","Máscara Zabuza"],
+["Sabaku","Gaara","Suna Raishin, Sabaku Taisou, Parede de Segurança","Cabaça Gaara (Chapéu do Kankuro só Sabaku dentro de vila)"],
+["Nara","Shikamaru","Kage Mane (armadilha de sombra)","Kage Nui"],
+["Kaguya","Kimimaro","Sonic Blow, Tessenka no Mai, Cruz Sagrada","Anel Kaguya"],
+["Akasuna","Sasori","Marionete, Encantar Veneno","Asas Sasori"],
+["Kidoumaru","Kidomaru","Tiro Duplo, Chuva de Flechas","Braços Kidoumaru"],
 ["Lee","Rock Lee","Aumentar Agilidade, taijutsu","Bandaid"],
-["Aburame","Shino","Kakuremino no Jutsu, Kikaichuu Arare, Esconder-se/Furto","Capuz ANBU"],
+["Aburame","Shino","Kakuremino no Jutsu, Kikaichuu Arare, Esconder-se/Furto","Anel Aburame"],
 ["Deidara","Deidara","Kibaku Nendo C1/C2/C4 Karura, Kyukyoku Geijutsu","Monóculo Deidara"],
-["Orochimaru","Orochimaru","Troca de Pele, Kage Kunai, Mizu Shunshin, Ataque Mortal","Bandana Nukenin do Som"]];
+["Orochimaru","Orochimaru","Troca de Pele, Kage Kunai, Mizu Shunshin, Ataque Mortal","Vaso Orochimaru"]];
 document.getElementById("listaClas").innerHTML=clas.map(c=>
 `<article class="item"><h3>${c[0]}</h3><p class="who">${c[1]}</p><p>${c[2]}</p><p class="dim">Ao entrar ganha: ${c[3]}</p></article>`).join("");
 
@@ -155,7 +169,7 @@ const vilas=[
 ["Yugakure (Vila das Águas Termais)","País das Águas Termais","Kage (líder)","aguas-termais",""],
 ["Shimogakure (Vila da Geada)","País da Geada","Kage (líder)","geada",""],
 ["Tanigakure (Vila do Vale)","País dos Rios","Kage (líder)","vale",""],
-["Akatsuki (grupo)","Sem vila fixa","Líder da Akatsuki","akatsuki",""]];
+["Akatsuki (grupo)","Sem vila fixa","Líder da Akatsuki","akatsuki","Pain"]];
 document.getElementById("listaVilas").innerHTML=vilas.map(v=>
 `<article class="item vila"><img src="assets/vilas/${v[3]}.webp" alt="Ilustração de ${v[0]}" loading="lazy">
 <div class="body"><h3>${v[0]}</h3><p class="dim">${v[1]}</p>
