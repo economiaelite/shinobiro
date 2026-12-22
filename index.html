@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShinobiRO — clãs, vilas e Kages</title>
+<meta name="description" content="ShinobiRO: servidor privado estilo Naruto. Veja os 14 clãs, as vilas e seus Kages, o status do servidor e peça sua conta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060a16;--surface:#0d1526;--surface-2:#16203a;--text:#f5f1ea;--dim:#9aa7c2;--border:#243354;--accent:#ff6a00;--amber:#ffb020;--green:#2ee06f;--red:#ff2e4d}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(ellipse 70% 36% at 88% -8%,rgba(255,106,0,.22),transparent 70%),radial-gradient(ellipse 55% 30% at -12% 24%,rgba(255,46,77,.12),transparent 70%),var(--bg);background-attachment:fixed;color:var(--text);font-family:system-ui,sans-serif;padding-bottom:96px}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+h1,h2,.display{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.hero{position:relative;border-radius:28px;overflow:hidden}
+.hero img{width:100%;height:320px;object-fit:cover;display:block}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(6,10,22,.92))}
+.hero .txt{position:absolute;left:20px;right:20px;bottom:16px}
+.hero h1{font-size:44px;font-weight:800;line-height:1}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--dim);margin-top:6px;font-size:15px}
+.card{background:var(--surface);border-radius:28px;padding:20px;margin-top:16px}
+.status{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--dim);flex:none}
+.dot.on{background:var(--green);box-shadow:0 0 14px var(--green)}
+.dot.off{background:var(--red);box-shadow:0 0 14px var(--red)}
+.status b{font-size:22px}
+.status small{display:block;color:var(--dim)}
+.cta{display:block;text-align:center;background:var(--accent);color:#fff;font-weight:800;font-size:18px;padding:16px;border-radius:999px;text-decoration:none;margin-top:16px}
+.cta:active{opacity:.85}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--surface);border-radius:24px;padding:18px}
+.item h3{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;font-weight:800}
+.item .who{color:var(--accent);font-weight:700;font-size:14px;margin-top:2px}
+.item p{font-size:14px;margin-top:8px}
+.item .dim{color:var(--dim)}
+.vila{padding:0;overflow:hidden}
+.vila img{width:100%;height:150px;object-fit:cover;display:block}
+.vila .body{padding:16px 18px 18px}
+.kage{display:inline-block;margin-top:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.kage.vago{color:var(--amber)}
+section{display:none}
+section.ativa{display:block}
+h2{font-size:30px;font-weight:800;margin-top:22px}
+.sub{color:var(--dim);font-size:14px;margin-top:4px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.nums div{background:var(--surface);border-radius:24px;padding:16px 8px;text-align:center}
+.nums b{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;color:var(--accent);display:block}
+.nums span{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--dim)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(13,21,38,.96);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:none;border:0;color:var(--dim);font:inherit;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 14px;border-radius:16px}
+nav button .ico{font-size:22px;line-height:1}
+nav button.ativa{color:var(--accent);background:var(--surface-2)}
+footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="inicio" class="ativa">
+  <div class="hero">
+    <img src="assets/hero-shinobiro.webp" alt="Shinobi olhando a vila ninja ao pôr do sol laranja">
+    <div class="shade"></div>
+    <div class="txt">
+      <h1>Shinobi<span>RO</span></h1>
+      <p>Servidor privado estilo Naruto — 14 clãs, vilas com Kage, arena das bijuus e Devil Square.</p>
+    </div>
+  </div>
+
+  <div class="card status">
+    <span class="dot" id="dot"></span>
+    <div>
+      <b id="statusTxt">Verificando servidor…</b>
+      <small id="statusSub"></small>
+    </div>
+  </div>
+
+  <a class="cta" href="https://wa.me/5532988308880?text=Oi!%20Quero%20criar%20minha%20conta%20no%20ShinobiRO" target="_blank" rel="noopener">💬 Pedir minha conta</a>
+
+  <div class="nums">
+    <div><b>14</b><span>CLÃS</span></div>
+    <div><b>16</b><span>VILAS</span></div>
+    <div><b>500</b><span>NÍVEL MÁXIMO</span></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Como funciona</h2>
+    <p style="margin-top:10px;font-size:15px;line-height:1.55">
+      Você nasce na praça, escolhe um dos <b>14 clãs</b> — clã é a classe do personagem, cada um com seu poder,
+      sua roupa e seu item ao entrar. Sobe de <b>Genin</b> para <b>Chunin</b> no nível 50 e vira <b>Jounin</b>
+      promovido pelo líder da vila ou Kage. Cada vila tem seu <b>Kage</b>, e no topo esperam a
+      <b>Arena Bijuu</b> (duplas da Akatsuki e as bijuus por número de caudas) e o <b>Devil Square</b>.
+    </p>
+    <p style="margin-top:10px;font-size:15px;line-height:1.55">
+      Pra jogar, pede tua conta no botão acima — a gente cria pra você e passa o acesso.
+    </p>
+  </div>
+</section>
+
+<section id="clas">
+  <h2>Os 14 clãs</h2>
+  <p class="sub">Clã é a classe do personagem. Cada um com seu poder, sua roupa e seu item ao entrar.</p>
+  <div class="grid" id="listaClas"></div>
+</section>
+
+<section id="vilas">
+  <h2>Vilas e Kages</h2>
+  <p class="sub">Quem comanda cada vila. Cargo vago é cargo esperando um shinobi à altura.</p>
+  <div class="grid" id="listaVilas"></div>
+</section>
+
+<footer>ShinobiRO — projeto de fã, sem fins comerciais. Naruto pertence aos seus criadores.</footer>
+</div>
+
+<nav>
+  <button data-aba="inicio" class="ativa"><span class="ico">🏠</span>Início</button>
+  <button data-aba="clas"><span class="ico">🌀</span>Clãs</button>
+  <button data-aba="vilas"><span class="ico">🏯</span>Vilas</button>
+</nav>
+
+<script>
+const clas=[
+["Uzumaki","Naruto","Bunshin no Jutsu, Rasengan, Fuuton Rasenshuriken","Bandana Konoha"],
+["Uchiha","Sasuke","Katon Ryuuka/Housenka, Chidori, Amaterasu","Mangekyou"],
+["Hyuuga","Neji / Hinata","Esfera Espiritual, Juuken, Hakkeshou Kaiten, Byakugan","Byakugan"],
+["Haruno","Sakura","Cura e suporte","Máscara ANBU"],
+["Momochi","Zabuza","Cold Bolt e técnicas da Névoa","Bandana Névoa"],
+["Sabaku","Gaara","Suna Raishin, Sabaku Taisou, Parede de Segurança","Bandana Suna"],
+["Nara","Shikamaru","Kage Mane (armadilha de sombra)","Rádio Ninja"],
+["Kaguya","Kimimaro","Sonic Blow, Tessenka no Mai, Cruz Sagrada","Chapéu Mizukage"],
+["Akasuna","Sasori","Marionete, Encantar Veneno","Chapéu Kankuro"],
+["Kidoumaru","Kidomaru","Tiro Duplo, Chuva de Flechas","Bandana Som"],
+["Lee","Rock Lee","Aumentar Agilidade, taijutsu","Bandaid"],
+["Aburame","Shino","Kakuremino no Jutsu, Kikaichuu Arare, Esconder-se/Furto","Capuz ANBU"],
+["Deidara","Deidara","Kibaku Nendo C1/C2/C4 Karura, Kyukyoku Geijutsu","Monóculo Deidara"],
+["Orochimaru","Orochimaru","Troca de Pele, Kage Kunai, Mizu Shunshin, Ataque Mortal","Bandana Nukenin do Som"]];
+document.getElementById("listaClas").innerHTML=clas.map(c=>
+`<article class="item"><h3>${c[0]}</h3><p class="who">${c[1]}</p><p>${c[2]}</p><p class="dim">Ao entrar ganha: ${c[3]}</p></article>`).join("");
+
+const vilas=[
+["Konohagakure (Vila da Folha)","País do Fogo","Hokage","folha",""],
+["Sunagakure (Vila da Areia)","País do Vento","Kazekage","areia",""],
+["Kirigakure (Vila da Névoa)","País da Água","Mizukage","nevoa",""],
+["Kumogakure (Vila da Nuvem)","País do Relâmpago","Raikage","nuvem",""],
+["Iwagakure (Vila da Pedra)","País da Terra","Tsuchikage","pedra",""],
+["Amegakure (Vila da Chuva)","País da Chuva","Kage (líder)","chuva",""],
+["Otogakure (Vila do Som)","País do Arroz","Kage (líder)","som",""],
+["Kusagakure (Vila da Grama)","País da Grama","Kage (líder)","grama",""],
+["Takigakure (Vila da Cachoeira)","País da Cachoeira","Kage (líder)","cachoeira",""],
+["Hoshigakure (Vila da Estrela)","País do Urso","Hoshikage","estrela",""],
+["Yukigakure (Vila da Neve)","País da Neve","Kage (líder)","neve",""],
+["Uzushiogakure (Vila do Redemoinho)","País do Redemoinho","Kage (líder)","redemoinho",""],
+["Yugakure (Vila das Águas Termais)","País das Águas Termais","Kage (líder)","aguas-termais",""],
+["Shimogakure (Vila da Geada)","País da Geada","Kage (líder)","geada",""],
+["Tanigakure (Vila do Vale)","País dos Rios","Kage (líder)","vale",""],
+["Akatsuki (grupo)","Sem vila fixa","Líder da Akatsuki","akatsuki",""]];
+document.getElementById("listaVilas").innerHTML=vilas.map(v=>
+`<article class="item vila"><img src="assets/vilas/${v[3]}.webp" alt="Ilustração de ${v[0]}" loading="lazy">
+<div class="body"><h3>${v[0]}</h3><p class="dim">${v[1]}</p>
+<span class="kage${v[4]?"":" vago"}">${v[2]}: ${v[4]||"vago"}</span></div></article>`).join("");
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("ativa",x===b));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("ativa",s.id===b.dataset.aba));
+  window.scrollTo({top:0});
+});
+
+fetch("status.json?ts="+Date.now()).then(r=>r.json()).then(s=>{
+  const on=!!s.online;
+  document.getElementById("dot").className="dot "+(on?"on":"off");
+  document.getElementById("statusTxt").textContent=on?"Servidor online":"Servidor offline";
+  const d=new Date(s.atualizadoEm);
+  document.getElementById("statusSub").textContent="Última verificação: "+d.toLocaleString("pt-BR");
+}).catch(()=>{
+  document.getElementById("statusTxt").textContent="Status indisponível";
+  document.getElementById("statusSub").textContent="Chama no botão abaixo pra saber se está no ar.";
+});
+</script>
+</body>
+</html>
