@@ -72,6 +72,29 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:28px}
 .passo h3{font-size:17px}
 .tag{display:inline-block;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin:8px 6px 0 0}
 code{background:var(--surface-2);border-radius:6px;padding:1px 6px;font-size:13px;color:var(--text)}
+.regra{display:flex;gap:12px;margin-top:14px}
+.regra .ico{font-size:22px;flex:none;width:34px;text-align:center}
+.regra h3{font-size:16px}
+.regra p{color:var(--dim);font-size:14px;line-height:1.55;margin-top:2px}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fotos figure{border-radius:18px;overflow:hidden;background:var(--surface)}
+.fotos img{width:100%;height:130px;object-fit:cover;display:block}
+.fotos figcaption{font-size:12px;color:var(--dim);padding:8px 10px}
+.equipe{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:20px;padding:14px 16px;margin-top:10px}
+.equipe .cargo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;flex:none}
+.equipe .gm{background:rgba(51,153,255,.18);color:#66b3ff;border:1px solid #3399ff}
+.equipe .adm{background:rgba(51,204,102,.15);color:#4ade80;border:1px solid #33cc66}
+.equipe b{display:block;font-size:17px}
+.equipe span{color:var(--dim);font-size:13px}
+.mapa{position:relative;height:420px;border-radius:24px;margin-top:14px;overflow:hidden;
+background:radial-gradient(ellipse 60% 45% at 45% 45%,rgba(46,224,111,.20),transparent 70%),
+radial-gradient(ellipse 40% 35% at 85% 70%,rgba(51,153,255,.28),transparent 70%),
+radial-gradient(ellipse 35% 30% at 15% 85%,rgba(255,176,32,.22),transparent 70%),var(--surface)}
+.mapa .ponto{position:absolute;transform:translate(-50%,-50%);text-align:center;width:84px}
+.mapa .ponto i{display:block;width:12px;height:12px;border-radius:50%;background:var(--accent);
+margin:0 auto;box-shadow:0 0 10px var(--accent);border:2px solid #fff3}
+.mapa .ponto span{display:block;font-size:10px;font-weight:700;margin-top:3px;color:var(--text);
+text-shadow:0 1px 4px #000}
 </style>
 </head>
 <body>
@@ -271,6 +294,88 @@ code{background:var(--surface-2);border-radius:6px;padding:1px 6px;font-size:13p
     <code>@go 0</code> é a praça, <code>@go 3</code> é a fila de clãs.
     <code>/sentar</code> senta. E o ranking aqui do site mostra quem tá no topo —
     nível máximo é 500.</p></div></div>
+
+  <h2>📜 Regras do servidor</h2>
+  <p class="sub">Servidor pequeno, de fã, feito pra jogar junto. Quem quebra a regra
+  recebe punição na medida: <b>aviso → prisão → ban</b>. Caso grave pula etapa.</p>
+
+  <div class="card">
+    <div class="regra"><div class="ico">🤝</div><div>
+      <h3>Respeito sempre</h3>
+      <p>Trata todo mundo como gente: jogador novo, Kage, ADM, GM. Rivalidade de vila
+      e de clã é do jogo; desrespeito com a pessoa, não.</p></div></div>
+    <div class="regra"><div class="ico">🚫</div><div>
+      <h3>Ofensa não</h3>
+      <p>Xingamento, preconceito, ameaça e perseguição no chat ou fora dele dão punição.
+      Discordou, resolve jogando ou chama a equipe.</p></div></div>
+    <div class="regra"><div class="ico">🎮</div><div>
+      <h3>Cheat e bot, nunca</h3>
+      <p>Programa externo, macro pra farmar sozinho, modificação do cliente pra tirar
+      vantagem: proibido. Quem é pego perde o que ganhou e pode ser banido.</p></div></div>
+    <div class="regra"><div class="ico">🐛</div><div>
+      <h3>Achou bug? Reporta, não explora</h3>
+      <p>Bug usado pra duplicar item, zeny ou nível é tratado igual a cheat. Reportou
+      pra equipe, a gente corrige e agradece — explorar calado é o problema.</p></div></div>
+    <div class="regra"><div class="ico">📣</div><div>
+      <h3>Sem spam</h3>
+      <p>Nada de flood no chat, propaganda de outro servidor ou link estranho. Anúncio
+      de venda dentro do jogo, com moderação, tudo bem.</p></div></div>
+    <div class="regra"><div class="ico">👤</div><div>
+      <h3>Tua conta é só tua</h3>
+      <p>Não empresta, não divide e não passa tua senha pra ninguém — nem pra quem diz
+      ser da equipe. A equipe nunca pede tua senha. Conta compartilhada responde junta
+      pelo que acontecer nela.</p></div></div>
+    <div class="regra"><div class="ico">💰</div><div>
+      <h3>Venda só dentro do jogo</h3>
+      <p>Item, zeny e conta não se vendem por dinheiro real. Troca entre jogadores é
+      livre dentro do jogo — menos o que é intransferível, tipo a bandana da vila.</p></div></div>
+    <div class="regra"><div class="ico">⚖️</div><div>
+      <h3>Punição: aviso, prisão, ban</h3>
+      <p>Primeiro <b>aviso</b>. Repetiu ou foi sério, <b>prisão</b> no jogo — preso não
+      teleporta pra sair. Insistiu ou foi grave (cheat, ofensa pesada, venda por
+      dinheiro), <b>ban</b>: só o GM bane, e ban é pra valer. ADM pode prender e
+      deslogar na hora pra conter o problema.</p></div></div>
+  </div>
+
+  <h2>⬇️ Download e acesso</h2>
+  <p class="sub">O ShinobiRO é um servidor privado: o cliente não fica pra download
+  público aqui no site.</p>
+  <div class="card">
+    <p style="font-size:15px;line-height:1.55">
+      Funciona assim: você <b>pede tua conta</b> no botão da página inicial, a gente cria
+      e te passa o acesso. Dá pra jogar <b>pelo navegador</b> (celular ou PC, sem instalar
+      nada) e, pra quem tem conta, a gente entrega também o <b>cliente de PC</b>.
+      Link de acesso não se repassa pra ninguém — quem quer jogar, pede a própria conta.
+    </p>
+  </div>
+
+  <h2>📸 Fotos</h2>
+  <div class="fotos">
+    <figure><img src="assets/hero-shinobiro.webp" alt="Shinobi olhando a vila ao pôr do sol" loading="lazy">
+      <figcaption>A vila ao pôr do sol (ilustração)</figcaption></figure>
+    <figure><img src="assets/vilas/folha.webp" alt="Ilustração da Vila da Folha" loading="lazy">
+      <figcaption>Konohagakure — Vila da Folha</figcaption></figure>
+    <figure><img src="assets/vilas/areia.webp" alt="Ilustração da Vila da Areia" loading="lazy">
+      <figcaption>Sunagakure — Vila da Areia</figcaption></figure>
+    <figure><img src="assets/vilas/akatsuki.webp" alt="Ilustração da Akatsuki" loading="lazy">
+      <figcaption>Akatsuki — liderada pelo Pain</figcaption></figure>
+  </div>
+  <p class="sub" style="margin-top:12px">🎬 Vídeos do jogo: em breve, quando tiver
+  gameplay gravada pra mostrar. Sem vídeo inventado aqui.</p>
+
+  <h2>🗺️ Mapa das vilas</h2>
+  <p class="sub">Mapa ilustrativo, sem escala — pra ter noção de onde fica cada vila.
+  Os detalhes de cada uma estão na aba Vilas.</p>
+  <div class="mapa" id="mapaVilas"></div>
+
+  <h2>🛡️ Equipe</h2>
+  <p class="sub">Quem cuida do servidor. Horário de atendimento a gente define depois —
+  por enquanto, chama no botão de pedir conta da página inicial.</p>
+  <div class="equipe"><span class="cargo gm">[GM]</span><div>
+    <b>Maximinius</b><span>GM — manda em tudo: nomeia ADM, bane, decide o servidor.</span></div></div>
+  <div class="equipe"><span class="cargo adm">[ADM]</span><div>
+    <b>Nenhum nomeado ainda</b><span>ADM organiza o jogo, prende e desloga, nomeia Kage.
+    Quando alguém for nomeado, o servidor inteiro fica sabendo — e aparece aqui.</span></div></div>
 </section>
 
 <footer>ShinobiRO — projeto de fã, sem fins comerciais. Naruto pertence aos seus criadores.</footer>
@@ -331,6 +436,14 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("ativa",s.id===b.dataset.aba));
   window.scrollTo({top:0});
 });
+
+const mapaPontos=[
+["Geada",42,7],["Neve",62,12],["Nuvem",82,16],["Águas Termais",72,26],
+["Cachoeira",52,20],["Pedra",18,26],["Som",46,32],["Grama",14,46],
+["Chuva",34,46],["Folha",52,52],["Estrela",90,48],["Redemoinho",86,66],
+["Vale",36,66],["Areia",20,82],["Névoa",78,84],["Akatsuki ?",58,78]];
+document.getElementById("mapaVilas").innerHTML=mapaPontos.map(p=>
+`<div class="ponto" style="left:${p[1]}%;top:${p[2]}%"><i></i><span>${p[0]}</span></div>`).join("");
 
 fetch("ranking.json?ts="+Date.now()).then(r=>r.json()).then(rk=>{
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
